@@ -26,7 +26,7 @@ export default class HelloWorld extends Component {
 
 # 🎯 Target and Targets
 
-Target and Targets let you query for elements.
+Target and Targets lets you query for elements.
 
 ```html
 <hello-world>
