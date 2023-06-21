@@ -68,13 +68,13 @@ import {attributable, attribute} from 'spryker-nos';
 @attributable
 export default class HelloWorld extends Component {
     @attribute
-    private foo = Number(); // 123 
+    private someFoo = Number(); // 123 
 
     @attribute
-    private bar = Boolean(); // true
+    private someBar = Boolean(); // true
 
     @attribute
-    private baz = String(); // "baz"
+    private someBaz = String(); // "baz"
 
     protected readyCallback(): void {}
 }
