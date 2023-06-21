@@ -55,6 +55,8 @@ export default class HelloWorld extends Component {
 
 # 🧩 Attributes
 
+Read and write [HTML data attributes](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/data-*) in components as typed properties.
+
 ```html
 <hello-world some-foo="123" some-bar some-baz="baz"/>
 ```
