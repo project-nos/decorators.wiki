@@ -4,7 +4,7 @@ Actions are how you handle events in your components.
 
 ```html
 <hello-world>
-  <button hello-world-action="click#something">…</button>
+  <button hello-world-action="click#foo">…</button>
 </hello-world>
 ```
 
@@ -17,7 +17,7 @@ export default class HelloWorld extends Component {
 
     protected readyCallback(): void {}
 
-    something(event: Event) {
+    foo(event: Event) {
        //...
     }
 }
@@ -30,9 +30,9 @@ Target and Targets let you query for elements.
 
 ```html
 <hello-world>
-  <div hello-world-target="item">...</div>
-  <div hello-world-targets="items">...</div>
-  <div hello-world-targets="items">...</div>
+  <div hello-world-target="foo">...</div>
+  <div hello-world-targets="bars">...</div>
+  <div hello-world-targets="bars">...</div>
 </hello-world>
 ```
 
@@ -43,20 +43,38 @@ import {targetable, target, targets} from 'spryker-nos';
 @targetable
 export default class HelloWorld extends Component {
     @target
-    declare item: HTMLDivElement;
+    declare private foo: HTMLDivElement;
 
     @targets
-    declare items: HtmlDivElement[];
+    declare private bars: HtmlDivElement[];
 
     protected readyCallback(): void {}
-
-    something(event: Event) {
-       //...
-    }
 }
 
 ```
 
-
-
 # 🧩 Attributes
+
+```html
+<hello-world some-foo="123" some-bar some-baz="baz"/>
+```
+
+```typescript
+import Component from 'ShopUi/models/component';
+import {attributable, attribute} from 'spryker-nos';
+
+@attributable
+export default class HelloWorld extends Component {
+    @attribute
+    private foo = Number(); // 123 
+
+    @attribute
+    private bar = Boolean(); // true
+
+    @attribute
+    private baz = String(); // "baz"
+
+    protected readyCallback(): void {}
+}
+
+```
