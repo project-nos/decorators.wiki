@@ -14,7 +14,6 @@ import {actionable} from 'spryker-nos';
 
 @actionable
 export default class HelloWorld extends Component {
-
     protected readyCallback(): void {}
 
     foo(event: Event) {
