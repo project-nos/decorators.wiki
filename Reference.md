@@ -45,7 +45,7 @@ export default class HelloWorld extends Component {
     declare private foo: HTMLDivElement;
 
     @targets
-    declare private bars: HtmlDivElement[];
+    declare private bars: HTMLDivElement[];
 
     protected readyCallback(): void {}
 }
