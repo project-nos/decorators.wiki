@@ -1,4 +1,4 @@
-# 🎁 Installing NOS in your Spryker Application
+# 🎁 Installing NOS
 
 NOS is available as an npm module [spryker-nos](https://www.npmjs.com/package/spryker-nos). 
 
