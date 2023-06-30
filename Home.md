@@ -6,7 +6,7 @@ You no longer have to write all the boilerplate code needed to bring your compon
 
 There is no better way to get a feel for what Spryker NOS is and what it can do, than by seeing it for yourself:
 
-Imagine you create a `hello-world` component with the following html:
+Imagine you create a `hello-world` component which generates following html:
 
 ```html
 <hello-world some-number="123" some-boolean some-string="baz">
@@ -16,6 +16,39 @@ Imagine you create a `hello-world` component with the following html:
 </hello-world>
 ```
 
+You no longer need to query for elements inside your `init` function, listen for events or create `getters` for attributes. Everything you have to do is to add the corresponding decorators to your class and properties.
+
+
+```typescript
+import Component from 'ShopUi/models/component';
+import { actionable, attributable, attribute, targetable, target, targets } from 'spryker-nos';
+
+@actionable
+@attributable
+@targetable
+export default class HelloWorld extends Component {
+    @attribute
+    private someNumber = Number();
+
+    @attribute
+    private someBoolean = Boolean();
+
+    @attribute
+    private someString = String();
+
+    @target
+    private declare bar: HTMLButtonElement;
+
+    @targets
+    private declare bazs: HTMLDivElement[];
+
+    protected readyCallback(): void {}
+
+    foo(event: Event) {
+        //...
+    }
+}
+```
 
 * [☝ Installation](https://github.com/andreaspenz/spryker-nos/wiki/Installation)
 * [📖 Reference](https://github.com/andreaspenz/spryker-nos/wiki/Reference)
