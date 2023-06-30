@@ -66,6 +66,21 @@ export default class HelloWorld extends Component {
 
 ```
 
+### Pattern
+
+Target and Targets follows a pattern of ```component-name-target(s)="target(s)"```. 
+
+Under the hood Spryker NOS uses `querySelector` or `querySelectorAll` to attach a target or multiple targets to your component. 
+
+* `component-name` is the tag name of the component followed by `-target` or `targets`.
+* the value represents the property inside your component 
+
+### Examples
+
+* ```<button hello-world-target="foo">...</button>```: attach this `button` element to the `hello-world` component as `foo`
+* ```<button hello-world-target="bars">...</button>```: attach this `button` element to the `hello-world` component as `bars`
+
+
 # 🧩 Attributes
 
 Read and write HTML attributes in components as typed properties.
