@@ -111,7 +111,7 @@ export default class HelloWorld extends Component {
 
 ### Types
 
-An attribute is on of `Number`, `Boolean` or `String`. The initial value determines how the attribute is transcoded between Javascript and HTML. Each property needs an initial value. Since it is not always possible to set these values directly within the JavaScript it is recommended to initialize the values with `Number()`, `Boolean()` or `String()`. 
+An attribute is on of `Number`, `Boolean` or `String`. The initial value is required and determines how the attribute is transcoded between Javascript and HTML. Since it is not always possible to set these values directly within the JavaScript it is recommended to initialize the values with `Number()`, `Boolean()` or `String()`. 
  
 
 
