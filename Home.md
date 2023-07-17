@@ -9,7 +9,7 @@ There is no better way to get a feel for what Spryker NOS is and what it can do,
 Imagine you create a `hello-world` component which generates following html:
 
 ```html
-<hello-world some-number="123" some-boolean some-string="baz">
+<hello-world some-number="123" some-boolean some-string="baz" some-array="[4,5,6]" some-object="{"foo":"bar"}">
   <button hello-world-action="click#foo" hello-world-target="bar">…</button>
   <div hello-world-targets="bazs">...</div>
   <div hello-world-targets="bazs">...</div>
@@ -35,6 +35,12 @@ export default class HelloWorld extends Component {
 
     @attribute
     private someString = String();
+
+    @attribute
+    private someArray = Array();
+
+    @attribute
+    private someObject = Object();
 
     @target
     private declare bar: HTMLButtonElement;
