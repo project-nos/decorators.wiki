@@ -86,7 +86,7 @@ Under the hood Spryker NOS uses `querySelector` or `querySelectorAll` to attach 
 Read and write HTML attributes in components as typed properties.
 
 ```html
-<hello-world some-foo="123" some-bar some-baz="baz"/>
+<hello-world some-number="123" some-boolean some-string="baz" some-array="[4,5,6]" some-object="{"foo":"bar"}"/>
 ```
 
 ```typescript
@@ -96,13 +96,19 @@ import {attributable, attribute} from 'spryker-nos';
 @attributable
 export default class HelloWorld extends Component {
     @attribute
-    private someFoo = Number(); // 123 
+    private someNumber = Number(); // 123 
 
     @attribute
-    private someBar = Boolean(); // true
+    private someBoolean = Boolean(); // true
 
     @attribute
-    private someBaz = String(); // "baz"
+    private someString = String(); // "baz"
+
+    @attribute
+    private someArray = Array(); // [1, 2, 3]
+
+    @attribute
+    private someObject = Object(); // { foo: "bar" }
 
     protected readyCallback(): void {}
 }
@@ -111,7 +117,7 @@ export default class HelloWorld extends Component {
 
 ### Types
 
-An attribute is one of `Number`, `Boolean` or `String`. The initial value is required and determines how the attribute is transcoded between Javascript and HTML. Since it is not always possible to set these values directly within the JavaScript it is recommended to initialize the values with `Number()`, `Boolean()` or `String()`. 
+An attribute is one of `Number`, `Boolean`, `String`, `Array` or `Object`. The initial value is required and determines how the attribute is transcoded between Javascript and HTML. Since it is not always possible to set these values directly within the JavaScript it is recommended to initialize the values with `Number()`, `Boolean()`, `String()`, `Array()` or `Object()`. 
  
 
 
