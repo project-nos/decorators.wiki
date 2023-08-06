@@ -21,7 +21,7 @@ You no longer need to query for elements inside your `init` function, listen for
 
 ```typescript
 import Component from 'ShopUi/models/component';
-import { actionable, attributable, attribute, targetable, target, targets } from 'spryker-nos';
+import { actionable, attributable, attribute, targetable, target, targets } from '@project-nos/decorators';
 
 @actionable
 @attributable
