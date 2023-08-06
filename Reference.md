@@ -10,7 +10,7 @@ Actions are how you handle events in your components.
 
 ```typescript
 import Component from 'ShopUi/models/component';
-import {actionable} from 'spryker-nos';
+import {actionable} from '@project-nos/decorators';
 
 @actionable
 export default class HelloWorld extends Component {
@@ -51,7 +51,7 @@ Target and Targets lets you query for elements.
 
 ```typescript
 import Component from 'ShopUi/models/component';
-import {targetable, target, targets} from 'spryker-nos';
+import {targetable, target, targets} from '@project-nos/decorators';
 
 @targetable
 export default class HelloWorld extends Component {
@@ -70,7 +70,7 @@ export default class HelloWorld extends Component {
 
 Target and Targets follows a pattern of ```component-name-target(s)="target(s)"```. 
 
-Under the hood Spryker NOS uses `querySelector` or `querySelectorAll` to attach a target or multiple targets to your component. 
+Under the hood Project NOS decorators uses `querySelector` or `querySelectorAll` to attach a target or multiple targets to your component. 
 
 * `component-name` is the tag name of the component followed by `-target` or `targets`.
 * the value represents the property inside your component 
@@ -91,7 +91,7 @@ Read and write HTML attributes in components as typed properties.
 
 ```typescript
 import Component from 'ShopUi/models/component';
-import {attributable, attribute} from 'spryker-nos';
+import {attributable, attribute} from '@project-nos/decorators';
 
 @attributable
 export default class HelloWorld extends Component {
