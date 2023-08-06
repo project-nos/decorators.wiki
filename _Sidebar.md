@@ -1,3 +1,3 @@
-- [🚀 Home](https://github.com/andreaspenz/spryker-nos/wiki)
-- [☝ Installation](https://github.com/andreaspenz/spryker-nos/wiki/Installation)
-- [📖 Reference](https://github.com/andreaspenz/spryker-nos/wiki/Reference)
+- [🚀 Home](https://github.com/project-nos/decorators/wiki)
+- [☝ Installation](https://github.com/project-nos/decorators/wiki/Installation)
+- [📖 Reference](https://github.com/project-nos/decorators/wiki/Reference)
