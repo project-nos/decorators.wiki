@@ -70,7 +70,7 @@ export default class HelloWorld extends Component {
 
 Target and Targets follows a pattern of ```component-name-target(s)="target(s)"```. 
 
-Under the hood Project NOS decorators uses `querySelector` or `querySelectorAll` to attach a target or multiple targets to your component. 
+Under the hood NOS decorators uses `querySelector` or `querySelectorAll` to attach a target or multiple targets to your component. 
 
 * `component-name` is the tag name of the component followed by `-target` or `targets`.
 * the value represents the property inside your component 
