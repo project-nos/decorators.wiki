@@ -21,4 +21,4 @@ plugins: [
 ]} 
 //...
 ```
-3. You will also need the ```[@babel/core](https://www.npmjs.com/package/@babel/core)``` package in a version higher than `7.22.5`.
+3. You will also need the ```@babel/core``` (https://www.npmjs.com/package/@babel/core) package in a version higher than `7.22.5`.
