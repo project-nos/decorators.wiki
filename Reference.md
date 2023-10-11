@@ -29,13 +29,34 @@ To enable an action for your component you need to add an attribute `component-n
 
 * `component-name` is the tag name of the component followed by `-action`.
 * `event` must be the name of a [DOM Event](https://developer.mozilla.org/en-US/docs/Web/Events).
-* `method` is optional and must be a public method inside your component. If no method is specified it will default to `handleEvent`.
+* `method` must be a public method inside your component. If no method is specified it will default to `handleEvent`.
 
 ### Examples
 
 * ```<button hello-world-action="click#foo">...</button>```: `click` events will call the function `foo` on the `hello-world` component
 * ```<button hello-world-action="submit#foo">...</button>```: `submit` events will call the function `foo` on the `hello-world` component
 * ```<button hello-world-action="submit">...</button>```: `submit` events will call the function `handleEvent` on the `hello-world` component
+
+### Shorthand
+
+You can shorten the action value certain elements by omitting the event name:
+
+* ```<button hello-world-action="#foo">...</button>```: `click` events will call the function `foo` on the `hello-world` component 
+* ```<input hello-world-action="#bar">...</input>```: `input` events will call the function `foo` on the `hello-world` component 
+
+**The full list of these shorthands is as follows:**
+
+
+| Element    | Action |
+| -------- | ------- |
+| a  | click    |
+| button | click     |
+| details    | toggle    |
+| form    | submit    |
+| input    | input    |
+| input type=submit    | click    |
+| select    | change    |
+| textarea    | input    |
 
 # 🎯 Target and Targets
 
