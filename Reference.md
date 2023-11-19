@@ -9,13 +9,10 @@ Actions are how you handle events in your components.
 ```
 
 ```typescript
-import Component from 'ShopUi/models/component';
 import {actionable} from '@project-nos/decorators';
 
-@actionable
-export default class HelloWorld extends Component {
-    protected readyCallback(): void {}
-
+@actionable()
+class HelloWorld extends HTMLElement {
     foo(event: Event) {
        //...
     }
@@ -37,27 +34,6 @@ To enable an action for your component you need to add an attribute `component-n
 * ```<button hello-world-action="submit#foo">...</button>```: `submit` events will call the function `foo` on the `hello-world` component
 * ```<button hello-world-action="submit">...</button>```: `submit` events will call the function `handleEvent` on the `hello-world` component
 
-### Shorthand
-
-You can shorten the action value certain elements by omitting the event name:
-
-* ```<button hello-world-action="#foo">...</button>```: `click` events will call the function `foo` on the `hello-world` component 
-* ```<input hello-world-action="#bar">...</input>```: `input` events will call the function `foo` on the `hello-world` component 
-
-**The full list of these shorthands is as follows:**
-
-
-| Element    | Action |
-| -------- | ------- |
-| a  | click    |
-| button | click     |
-| details    | toggle    |
-| form    | submit    |
-| input    | input    |
-| input type=submit    | click    |
-| select    | change    |
-| textarea    | input    |
-
 # 🎯 Target and Targets
 
 Target and Targets lets you query for elements.
@@ -71,18 +47,15 @@ Target and Targets lets you query for elements.
 ```
 
 ```typescript
-import Component from 'ShopUi/models/component';
 import {targetable, target, targets} from '@project-nos/decorators';
 
-@targetable
-export default class HelloWorld extends Component {
-    @target
-    declare private foo: HTMLDivElement;
+@targetable()
+class HelloWorld extends HTMLElement {
+    @target()
+    accessor foo: HTMLDivElement;
 
-    @targets
-    declare private bars: HTMLDivElement[];
-
-    protected readyCallback(): void {}
+    @targets()
+    accessor bars: HTMLDivElement[];
 }
 
 ```
@@ -111,27 +84,24 @@ Read and write HTML attributes in components as typed properties.
 ```
 
 ```typescript
-import Component from 'ShopUi/models/component';
 import {attributable, attribute} from '@project-nos/decorators';
 
-@attributable
-export default class HelloWorld extends Component {
-    @attribute
-    private someNumber = Number(); // 123 
+@attributable()
+class HelloWorld extends HTMLElement {
+    @attribute({ type: Number })
+    accessor someNumber: number; // 123 
 
-    @attribute
-    private someBoolean = Boolean(); // true
+    @attribute({ type: Boolean })
+    accessor someBoolean: boolean; // true
 
-    @attribute
-    private someString = String(); // "baz"
+    @attribute({ type: String })
+    accessor someString: string; // "baz"
 
-    @attribute
-    private someArray = Array(); // [1, 2, 3]
+    @attribute({ type: Array })
+    accessor someArray: []; // [1, 2, 3]
 
-    @attribute
-    private someObject = Object(); // { foo: "bar" }
-
-    protected readyCallback(): void {}
+    @attribute({ type: Object })
+    accessor someObject: object; // { foo: "bar" 
 }
 
 ```
