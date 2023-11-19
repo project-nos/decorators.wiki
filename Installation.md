@@ -2,14 +2,14 @@
 
 NOS decorators is available as an npm module [@project-nos/decorators](https://www.npmjs.com/package/@project-nos/decorators). 
 
-To install NOS decorators in your Spryker application, use the command ```npm i --save-dev @project-nos/decorators```.
+To install NOS decorators in your project, use the command ```npm i --save-dev @project-nos/decorators```.
 
 # 🛠 Configure Babel
 
 NOS decorators is build on typescripts ["stage 3 decorators"](https://devblogs.microsoft.com/typescript/announcing-typescript-5-0/#decorators) and therefore needs some special babel configurations.
 
 1. Turn on `experimentalDecorators` in your tsconfig.json
-2. Install the `@babel/plugin-proposal-decorators` package and change the configuration in `frontend/configs/development.js` as follows: 
+2. Install the `@babel/plugin-proposal-decorators` package and change the configuration to the following: 
 
 ```javascript
 // ...
